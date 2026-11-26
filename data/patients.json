@@ -1,0 +1,18 @@
+[
+    {
+        "id": 1,
+        "name": "szd",
+        "age": 23,
+        "diagnosis": "dsa",
+        "gender": "FEMALE",
+        "bloodType": "A_NEGATIVE"
+    },
+    {
+        "id": 2,
+        "name": "ann",
+        "age": 23,
+        "diagnosis": "cancer",
+        "gender": "FEMALE",
+        "bloodType": "A_NEGATIVE"
+    }
+]

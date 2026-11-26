@@ -1,6 +1,7 @@
 package utumishiorg.example.app.service
 
-import kotlin.Result
+import utumishiorg.example.app.error.AppErrors
+import utumishiorg.example.app.error.Result
 import utumishiorg.example.app.model.Doctor
 
 class DoctorService {
@@ -9,7 +10,7 @@ class DoctorService {
     // -- CREATE --
     fun addDoctor(doctor: Doctor): Result<Doctor> {
         if (doctors.any { it.id == doctor.id }) {
-            return Result.failure(IllegalArgumentException("Doctor with ID ${doctor.id} already exists"))
+            return Result.failure(AppErrors.AlreadyExists("Doctor with ID ${doctor.id} already exists"))
         }
         doctors.add(doctor)
         return Result.success(doctor)
@@ -31,11 +32,11 @@ class DoctorService {
     // -- UPDATE --
     fun updateDoctor(id: Int, updated: Doctor): Result<Doctor> {
         val index = doctors.indexOfFirst { it.id == id }
-      if (index < 0) {
-          return Result.failure(IllegalArgumentException("Doctor with ID ${updated.id} not found"))
-      }
-        if (updated.id != id && doctors.any(){it.id == updated.id}){
-            return Result.failure(IllegalArgumentException("Doctor with ID ${updated.id} already exists"))
+        if (index < 0) {
+            return Result.failure(AppErrors.NotFound("Doctor with ID $id not found"))
+        }
+        if (updated.id != id && doctors.any { it.id == updated.id }) {
+            return Result.failure(AppErrors.AlreadyExists("Doctor with ID ${updated.id} already exists"))
         }
         doctors[index] = updated
         return Result.success(updated)

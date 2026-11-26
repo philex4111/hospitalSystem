@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "name": "kimi",
+        "specialty": "cadiology",
+        "yearsExperience": 5
+    },
+    {
+        "id": 2,
+        "name": "kamala",
+        "specialty": "malaria",
+        "yearsExperience": 4
+    }
+]

@@ -1,0 +1,10 @@
+[
+    {
+        "id": 1,
+        "patientId": 1,
+        "doctorId": 1,
+        "dateTime": "2026-11-23T10:00:43.406019",
+        "status": "SCHEDULED",
+        "notes": "Persisted appt"
+    }
+]

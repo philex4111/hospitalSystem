@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "name": "Dr. Smith",
+        "specialty": "Cardiology",
+        "yearsExperience": 10
+    },
+    {
+        "id": 2,
+        "name": "Dr. Jones",
+        "specialty": "Pediatrics",
+        "yearsExperience": 5
+    },
+    {
+        "id": 100,
+        "name": "Dr. Persist",
+        "specialty": "Dermatology",
+        "yearsExperience": 5
+    }
+]

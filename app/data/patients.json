@@ -1,0 +1,30 @@
+[
+    {
+        "id": 1,
+        "name": "John Doe",
+        "age": 30,
+        "diagnosis": "Flu",
+        "gender": "MALE"
+    },
+    {
+        "id": 2,
+        "name": "Jane Smith",
+        "age": 25,
+        "diagnosis": "Cold",
+        "gender": "FEMALE"
+    },
+    {
+        "id": 3,
+        "name": "Bob Johnson",
+        "age": 45,
+        "diagnosis": "Flu",
+        "gender": "MALE"
+    },
+    {
+        "id": 100,
+        "name": "Persisted Patient",
+        "age": 40,
+        "diagnosis": "Test",
+        "gender": "MALE"
+    }
+]

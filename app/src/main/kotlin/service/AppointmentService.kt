@@ -1,12 +1,10 @@
 package utumishiorg.example.app.service
 
-import kotlinx.serialization.Serializable
+import utumishiorg.example.app.error.AppErrors
+import utumishiorg.example.app.error.Result
 import utumishiorg.example.app.model.Appointment
 import utumishiorg.example.app.model.enums.AppointmentStatus
-import utumishiorg.example.app.service.PatientService
-import utumishiorg.example.app.service.DoctorService
 import java.time.LocalDateTime
-import kotlin.Result
 
 class AppointmentService(
     private val patientService: PatientService,
@@ -25,15 +23,15 @@ class AppointmentService(
     ): Result<Appointment> {
         // check if patient exists
         if (patientService.findById(patientId) == null) {
-            return Result.failure(IllegalArgumentException("Patient with ID $patientId not found"))
+            return Result.failure(AppErrors.PatientNotFound("Patient with ID $patientId not found"))
         }
         // check if doctor exists
         if (doctorService.findById(doctorId) == null) {
-            return Result.failure(IllegalArgumentException("Doctor with ID $doctorId not found"))
+            return Result.failure(AppErrors.DoctorNotFound("Doctor with ID $doctorId not found"))
         }
         // validate future appointment (in service layer for test control)
         if (dateTime.isBefore(LocalDateTime.now().minusMinutes(1))) {
-            return Result.failure(IllegalArgumentException("Cannot schedule appointment in the past"))
+            return Result.failure(AppErrors.InvalidInput("Cannot schedule appointment in the past"))
         }
         // check for conflicts using overlap logic (30-minute slots)
         val newAppointment = Appointment(
@@ -49,7 +47,7 @@ class AppointmentService(
             existing.overlaps(newAppointment)
         }
         if (hasConflict) {
-            return Result.failure(IllegalArgumentException("Doctor already has an appointment at this time"))
+            return Result.failure(AppErrors.SlotNotAvailable("Doctor already has an appointment at this time"))
         }
         val appointment = Appointment(
             id = nextId++,
@@ -108,10 +106,10 @@ class AppointmentService(
     }
 
     fun rescheduleAppointment(id: Int, newDateTime: LocalDateTime): Result<Appointment> {
-        val appointment = findById(id) ?: 
-            return Result.failure(IllegalArgumentException("Appointment with ID $id not found"))
+        val appointment = findById(id) ?:
+            return Result.failure(AppErrors.AppointmentNotFound("Appointment with ID $id not found"))
         if (newDateTime.isBefore(LocalDateTime.now().minusMinutes(1))) {
-            return Result.failure(IllegalArgumentException("New date and time can not be in the past"))
+            return Result.failure(AppErrors.InvalidInput("New date and time cannot be in the past"))
         }
         // Create a temporary appointment with the new time to check conflicts
         val tempAppointment = appointment.copy(dateTime = newDateTime)
@@ -122,7 +120,7 @@ class AppointmentService(
             existing.overlaps(tempAppointment)
         }
         if (hasConflict) {
-            return Result.failure(IllegalArgumentException("Doctor already has an appointment at this time"))
+            return Result.failure(AppErrors.SlotNotAvailable("Doctor already has an appointment at this time"))
         }
         val updated = appointment.copy(dateTime = newDateTime)
         val index = appointments.indexOfFirst { it.id == id }
