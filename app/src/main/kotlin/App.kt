@@ -19,6 +19,7 @@ import utumishiorg.example.app.route.DoctorRoutes
 import utumishiorg.example.app.route.AppointmentRoutes
 import utumishiorg.example.app.route.ConfigRoutes
 import utumishiorg.example.app.auth.JwtAuthConfig
+import utumishiorg.example.app.auth.AuthRoutes
 import io.ktor.server.application.*
 import io.ktor.server.auth.*
 import io.ktor.server.auth.jwt.*
@@ -100,6 +101,9 @@ fun Application.module() {
     routing {
         // Health check (no auth, no tenant required)
         HealthRoutes()
+
+        // Auth endpoints (no auth required, but tenant required)
+        AuthRoutes(tenantRegistry, tenantDbManager)
 
         // Config endpoint (no auth, tenant required for feature flags)
         authenticate("jwt-auth") {
